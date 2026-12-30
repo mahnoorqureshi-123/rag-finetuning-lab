@@ -1,0 +1,68 @@
+
+from pathlib import Path
+
+
+def load_documents(docs_path):
+    documents = []
+
+    for file in Path(docs_path).glob("*.txt"):
+        text = file.read_text(encoding="utf-8")
+        documents.append(text)
+
+    return documents
+
+
+def chunk_text(document, chunk_size=50):
+    chunks = []
+    sentences = document.replace("\n", " ").split(". ")
+    current_chunk = ""
+
+    for sentence in sentences:
+        sentence = sentence.strip()
+
+        if not sentence:
+            continue
+
+        if not sentence.endswith("."):
+            sentence += "."
+
+        if current_chunk:
+            current_chunk += " " + sentence
+        else:
+            current_chunk = sentence
+
+        if len(current_chunk) >= chunk_size:
+            chunks.append(current_chunk)
+            current_chunk = ""
+
+    if current_chunk:
+        chunks.append(current_chunk)
+
+    return chunks
+
+
+def process_documents(documents):
+    all_chunks = []
+
+    for document in documents:
+        all_chunks.extend(chunk_text(document))
+
+    return all_chunks
+
+
+def main():
+    documents = load_documents("docs")
+
+    print("Total documents loaded:", len(documents))
+
+    chunks = process_documents(documents)
+
+    print("\nTotal chunks created:", len(chunks))
+
+    for i, chunk in enumerate(chunks, start=1):
+        print(f"\nChunk {i}:")
+        print(chunk)
+
+
+if __name__ == "__main__":
+    main()
