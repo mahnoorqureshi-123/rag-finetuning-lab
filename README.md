@@ -134,3 +134,27 @@ python -m pytest --cov=rag\_app --cov-report=term-missing
 
 python -m ruff check .
 
+
+
+
+
+
+
+
+
+
+
+\## Project Information
+
+
+
+\- Project Name: RAG Document Processing Application
+
+\- Version: 1.0
+
+\- Language: Python
+
+\- Testing Framework: Pytest
+
+\- Code Quality Tool: Ruff
+
