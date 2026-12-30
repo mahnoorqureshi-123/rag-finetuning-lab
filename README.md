@@ -158,3 +158,25 @@ python -m ruff check .
 
 \- Code Quality Tool: Ruff
 
+
+
+
+
+
+
+
+
+
+
+
+
+\## Testing Details
+
+
+
+The project includes five offline automated tests
+
+for document loading, content validation,
+
+text chunking, empty documents, and processing.
+
