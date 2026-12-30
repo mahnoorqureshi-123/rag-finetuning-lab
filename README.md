@@ -1,0 +1,136 @@
+\# RAG Document Processing Application
+
+
+
+\## Project Description
+
+This Python application loads text documents,
+
+divides them into smaller chunks, and displays
+
+the processed results.
+
+
+
+\## Features
+
+\- Load TXT documents
+
+\- Sentence-based text chunking
+
+\- Display total documents
+
+\- Display generated chunks
+
+
+
+\## Requirements
+
+\- Python
+
+\- Pytest
+
+\- Pytest-cov
+
+\- Ruff
+
+
+
+\## Run Application
+
+python rag\_app.py
+
+
+
+\## Run Tests
+
+python -m pytest -v
+
+
+
+\## Check Coverage
+
+python -m pytest --cov=rag\_app --cov-report=term-missing
+
+
+
+\## Code Quality
+
+python -m ruff check .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\# RAG Document Processing Application
+
+
+
+\## Project Description
+
+This Python application loads text documents,
+
+divides them into smaller chunks, and displays
+
+the processed results.
+
+
+
+\## Features
+
+\- Load TXT documents
+
+\- Sentence-based text chunking
+
+\- Display total documents
+
+\- Display generated chunks
+
+
+
+\## Requirements
+
+\- Python
+
+\- Pytest
+
+\- Pytest-cov
+
+\- Ruff
+
+
+
+\## Run Application
+
+python rag\_app.py
+
+
+
+\## Run Tests
+
+python -m pytest -v
+
+
+
+\## Check Coverage
+
+python -m pytest --cov=rag\_app --cov-report=term-missing
+
+
+
+\## Code Quality
+
+python -m ruff check .
+
