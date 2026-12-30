@@ -16,7 +16,7 @@ def test_load_document_content():
 def test_chunk_text():
     text = "Hello world. How are you?"
     chunks = chunk_text(text, chunk_size=50)
-    assert len(chunks) == 99
+    assert len(chunks) == 1
     assert "Hello world." in chunks[0]
 
 
