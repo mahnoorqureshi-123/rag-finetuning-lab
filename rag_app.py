@@ -23,9 +23,10 @@ def load_documents(docs_path):
             "Only .txt files are supported."
         )
 
-    for file in path.glob("*.txt"):
-        text = file.read_text(encoding="utf-8")
-        documents.append(text)
+    for file in path.iterdir():
+        if file.is_file() and file.suffix.lower() == ".txt":
+            text = file.read_text(encoding="utf-8")
+            documents.append(text)
 
     return documents
 

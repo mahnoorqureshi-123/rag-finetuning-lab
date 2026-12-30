@@ -82,3 +82,17 @@ def test_multiple_unsupported_files(tmp_path):
         load_documents(tmp_path)
 
 
+
+
+
+
+def test_uppercase_txt_file(tmp_path):
+    text_file = tmp_path / "DOCUMENT.TXT"
+    text_file.write_text("Uppercase TXT content")
+
+    documents = load_documents(tmp_path)
+
+    assert len(documents) == 1
+    assert documents[0] == "Uppercase TXT content"
+
+
