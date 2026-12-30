@@ -96,3 +96,12 @@ def test_uppercase_txt_file(tmp_path):
     assert documents[0] == "Uppercase TXT content"
 
 
+
+def test_path_is_file(tmp_path):
+    file_path = tmp_path / "document.txt"
+    file_path.write_text("This is a file.")
+
+    with pytest.raises(NotADirectoryError):
+        load_documents(file_path)
+
+
