@@ -11,12 +11,24 @@ def load_documents(docs_path):
 
     documents = []
 
-    for file in path.glob("*.txt"):
-        text = file.read_text(encoding="utf-8")
-        documents.append(text)
+    unsupported_files = [
+        file.name
+        for file in path.iterdir()
+        if file.is_file() and file.suffix.lower() != ".txt"
+    ]
+
+    if unsupported_files:
+        raise ValueError(
+            f"Unsupported file types: {', '.join(unsupported_files)}. "
+            "Only .txt files are supported."
+        )
+
+    for file in path.iterdir():
+        if file.is_file() and file.suffix.lower() == ".txt":
+            text = file.read_text(encoding="utf-8")
+            documents.append(text)
 
     return documents
-
 
 def chunk_text(document, chunk_size=50):
     chunks = []
