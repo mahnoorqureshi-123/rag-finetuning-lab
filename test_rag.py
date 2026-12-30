@@ -56,3 +56,29 @@ def test_empty_directory(tmp_path):
 
 
 
+def test_unsupported_file_type(tmp_path):
+    unsupported_file = tmp_path / "document.pdf"
+    unsupported_file.write_text("Sample PDF content")
+
+    with pytest.raises(ValueError, match="Unsupported file types"):
+        load_documents(tmp_path)
+
+
+def test_supported_txt_file(tmp_path):
+    text_file = tmp_path / "document.txt"
+    text_file.write_text("Hello RAG project")
+
+    documents = load_documents(tmp_path)
+
+    assert len(documents) == 1
+    assert documents[0] == "Hello RAG project"
+
+
+def test_multiple_unsupported_files(tmp_path):
+    (tmp_path / "document.pdf").write_text("PDF content")
+    (tmp_path / "image.jpg").write_text("Image content")
+
+    with pytest.raises(ValueError, match="Unsupported file types"):
+        load_documents(tmp_path)
+
+
