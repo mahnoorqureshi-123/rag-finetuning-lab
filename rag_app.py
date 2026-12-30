@@ -9,6 +9,11 @@ def load_documents(docs_path):
             f"Documents directory not found: {docs_path}"
         )
 
+    if not path.is_dir():
+        raise NotADirectoryError(
+            f"Path is not a directory: {docs_path}"
+        )
+
     documents = []
 
     unsupported_files = [
