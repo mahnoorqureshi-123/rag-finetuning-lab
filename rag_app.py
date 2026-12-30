@@ -1,17 +1,11 @@
+
 from pathlib import Path
 
 
 def load_documents(docs_path):
-    path = Path(docs_path)
-
-    if not path.exists():
-        raise FileNotFoundError(
-            f"Documents directory not found: {docs_path}"
-        )
-
     documents = []
 
-    for file in path.glob("*.txt"):
+    for file in Path(docs_path).glob("*.txt"):
         text = file.read_text(encoding="utf-8")
         documents.append(text)
 
@@ -57,22 +51,18 @@ def process_documents(documents):
 
 
 def main():
-    try:
-        documents = load_documents("docs")
+    documents = load_documents("docs")
 
-        if not documents:
-            print("No .txt documents found in the docs directory.")
-            return
+    print("Total documents loaded:", len(documents))
 
-        print("Total documents loaded:", len(documents))
+    chunks = process_documents(documents)
 
-        chunks = process_documents(documents)
+    print("\nTotal chunks created:", len(chunks))
 
-        print("\nTotal chunks created:", len(chunks))
+    for i, chunk in enumerate(chunks, start=1):
+        print(f"\nChunk {i}:")
+        print(chunk)
 
-        for i, chunk in enumerate(chunks, start=1):
-            print(f"\nChunk {i}:")
-            print(chunk)
 
-    except FileNotFoundError as error:
-        print("Error:", error)
+if __name__ == "__main__":
+    main()

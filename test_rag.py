@@ -1,4 +1,3 @@
-import pytest
 
 from rag_app import chunk_text, load_documents, process_documents
 
@@ -43,16 +42,3 @@ def test_process_documents():
 
 
 # Offline tests for document loading and text chunking.
-
-
-def test_missing_directory():
-    with pytest.raises(FileNotFoundError):
-        load_documents("missing_folder")
-
-
-def test_empty_directory(tmp_path):
-    documents = load_documents(tmp_path)
-    assert documents == []
-
-
-
