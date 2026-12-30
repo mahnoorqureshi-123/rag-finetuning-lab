@@ -33,3 +33,12 @@ def test_process_documents():
     chunks = process_documents(documents)
 
     assert len(chunks) == 2
+
+
+
+
+
+
+
+
+# Offline tests for document loading and text chunking.
