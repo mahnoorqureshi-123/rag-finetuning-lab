@@ -93,3 +93,7 @@ def main():
 
     except FileNotFoundError as error:
         print("Error:", error)
+
+
+if __name__ == "__main__":
+    main()
