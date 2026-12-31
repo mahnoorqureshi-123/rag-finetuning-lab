@@ -1,125 +1,113 @@
 # RAG Document Processing Application
+
+[![Python CI](https://github.com/mahnoorqureshi-123/rag-finetuning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mahnoorqureshi-123/rag-finetuning-lab/actions/workflows/ci.yml)
+
 ## Project Description
 
-This Python application loads text documents,
-
-divides them into smaller chunks, and displays
-
-the processed results.
+This Python-based RAG application loads text documents, divides their content into smaller chunks, and displays the processed results.
 
 ## Features
 
-- Load TXT documents
+- Load TXT documents.
+- Validate document paths and file extensions.
+- Handle document loading errors.
+- Split document text into chunks.
+- Display total documents and generated chunks.
+- Automated testing and code quality checks.
 
-- Sentence-based text chunking
-
-- Display total documents
-- Display generated chunks
-## Requirements
-
-- Python
-
-- Pytest
-
-- Pytest-cov
-
-- Ruff
-## Run Application
-
-python rag\_app.py
-
-## Run Tests
-
-python -m pytest -v
-
-## Check Coverage
-
-python -m pytest --cov=rag\_app --cov-report=term-missing
-
-## Code Quality
-
-python -m ruff check .
-
-# RAG Document Processing Application
-
-## Project Description
-This Python application loads text documents,
-divides them into smaller chunks, and displays
-the processed results.
-## Features
-
-- Load TXT documents
-
-- Sentence-based text chunking
-
-- Display total documents
-
-- Display generated chunks
-
-## Requirements
+## Technologies Used
 
 - Python
-
-- Pytest
-
-- Pytest-cov
-
+- Pytest and Pytest-cov
 - Ruff
+- Git and GitHub
+- Docker
+- GitHub Actions
+
+## Project Setup
+
+Clone the repository:
+
+    git clone https://github.com/mahnoorqureshi-123/rag-finetuning-lab.git
+    cd rag-finetuning-lab
+
+Install dependencies:
+
+    python -m pip install -r requirements.txt
 
 ## Run Application
 
-python rag\_app.py
+    python rag_app.py
 
-## Run Tests
+## Testing
 
-python -m pytest -v
+Run tests:
 
-## Check Coverage
+    python -m pytest -v
 
-python -m pytest --cov=rag\_app --cov-report=term-missing
+Run coverage:
 
-## Code Quality
+    python -m pytest --cov=rag_app --cov-report=term-missing
 
-python -m ruff check .
+Run Ruff:
 
-## Project Information
+    python -m ruff check .
 
-- Project Name: RAG Document Processing Application
+Local verification:
+- 12 automated tests passed.
+- Code coverage: 72.22%.
+- Ruff checks passed.
 
-- Version: 1.0
+## Docker
 
-- Language: Python
+Build image:
 
-- Testing Framework: Pytest
+    docker build -t rag-finetuning-lab .
 
-- Code Quality Tool: Ruff
+Run container:
 
-## Testing Details
+    docker run --rm rag-finetuning-lab
 
-The project includes five offline automated tests
+## Continuous Integration
 
-for document loading, content validation,
+Workflow: `.github/workflows/ci.yml`
 
-text chunking, empty documents, and processing.
- HEAD
+- Python 3.12 and 3.13 testing.
+- Ruff checks.
+- Pytest testing.
+- Minimum 70% coverage.
+- Coverage artifact upload.
 
-## Python Version
-Developed and tested using Python 3.15.
-## Quality Verification
-- Total automated tests: 5
+## Continuous Delivery
 
-- Tests passed: 5
+Workflow: `.github/workflows/cd.yml`
 
-- Test coverage: 76%
+- Automated tests.
+- Docker image build and GHCR publishing.
+- Commit SHA image tagging.
+- Staging smoke test.
+- Production environment verification.
 
-- Ruff code quality: Passed
+Note: Production job verifies and runs the container image; it does not deploy to an external server.
 
-- All tests run offline.
- parent of 5aaf726 (Document Python development version)
+## Rollback
 
+Workflow: `.github/workflows/rollback.yml`
 
+1. Open GitHub Actions.
+2. Select Manual Docker Rollback.
+3. Click Run workflow.
+4. Enter a previous working image tag.
+5. Run the workflow to verify and execute that image.
 
+## Security Review
 
+Files:
+- `insecure_ai_workflow.yml`
+- `secure_ai_workflow.yml`
 
+Security improvements include restricted permissions, safer pull request triggers, avoiding unsafe shell interpolation, and protecting secrets.
 
+## AI Assistance Log
 
+The `ai_log.md` file documents five AI-assisted project activities.
