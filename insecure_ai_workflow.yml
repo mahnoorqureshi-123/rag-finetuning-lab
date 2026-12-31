@@ -1,0 +1,28 @@
+name: Insecure AI Workflow
+
+on:
+  pull_request_target:
+
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@main
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Print PR information
+        run: echo "${{ github.event.pull_request.title }}"
+
+      - name: Print secret
+        run: echo "${{ secrets.GITHUB_TOKEN }}"

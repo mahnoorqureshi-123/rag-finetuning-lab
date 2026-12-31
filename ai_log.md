@@ -1,3 +1,4 @@
+
 AI LOG ENTRY 1: GITHUB ACTIONS SECURITY REVIEW
 
 AI Tool: ChatGPT
@@ -25,11 +26,6 @@ Improvements:
 
 Outcome:
 Created insecure_ai_workflow.yml for security analysis and secure_ai_workflow.yml as the corrected example.
-
-
-
-
-
 
 
 AI LOG ENTRY 2: DOCKERFILE AND CONTAINERIZATION
